@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Participant {
+  id              Int      @id @default(autoincrement())
+  tgId            String   @unique
+  username        String?
+  firstName       String?
+  lastName        String?
+  joinedAt        DateTime @default(now())
+
+  tickets         Int      @default(0)
+
+  invitedByTgId   String?
+  referralCredited Boolean @default(false)
+
+  @@index([invitedByTgId])
+}
+
+model GiveawayConfig {
+  id           Int      @id @default(1)
+  startAt      DateTime?
+  endAt        DateTime?
+  isRunning    Boolean  @default(false)
+
+  channelsJson String   @default("[]")
+
+  winnerTgId   String?
+  winnerAt     DateTime?
+}
